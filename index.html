@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERBUNKER — Компьютерный клуб 24/7</title>
+</head>
+<body style="margin:0;background:#090a0f;">
+
+<div class="cb-app" id="cbHero">
+  <style>
+    .cb-app {
+      --cb-bg: #090a0f; --cb-card: rgba(16, 19, 29, 0.85); --cb-border: rgba(255, 107, 0, 0.35);
+      --cb-orange: #ff6b00; --cb-glow: rgba(255, 107, 0, 0.6); --cb-cyan: #00d2ff;
+      --cb-text: #f3f5f9; --cb-muted: #9aa3b2;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--cb-bg);
+      color: var(--cb-text); line-height: 1.5; overflow-x: hidden; box-sizing: border-box;
+    }
+    .cb-app *, .cb-app *::before, .cb-app *::after { box-sizing: border-box; }
+    .cb-app a { text-decoration: none; color: inherit; }
+
+    .cb-app .cb-nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%; background: rgba(9, 10, 15, 0.88);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .cb-app .cb-logo { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+    .cb-app .cb-logo span { color: var(--cb-orange); text-shadow: 0 0 14px var(--cb-glow); }
+    .cb-app .cb-menu { display: flex; gap: 24px; font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--cb-muted); }
+    .cb-app .cb-menu a:hover { color: var(--cb-orange); }
+    .cb-app .cb-nav-btn { background: var(--cb-orange); color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 800; font-size: 12px; text-transform: uppercase; box-shadow: 0 0 16px var(--cb-glow); }
+
+    .cb-app .cb-hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 110px 5% 60px; overflow: hidden; }
+    .cb-app .cb-hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 1; filter: contrast(1.08) brightness(0.88);
+      transform: scale(1.18); transform-origin: center top;
+    }
+    .cb-app .cb-hero-vignette {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgba(9,10,15,0.88) 0%, rgba(9,10,15,0.42) 55%, rgba(9,10,15,0.18) 100%),
+                  linear-gradient(180deg, rgba(9,10,15,0.35) 0%, transparent 45%, #090a0f 100%);
+    }
+    .cb-app .cb-sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+    .cb-app .cb-hero-content { position: relative; z-index: 4; max-width: 740px; }
+    .cb-app .cb-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 999px; background: rgba(9,10,15,0.75); border: 1px solid var(--cb-border);
+      color: var(--cb-orange); font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .cb-app .cb-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .cb-app .cb-hero-title {
+      font-size: clamp(32px, 5.2vw, 64px); font-weight: 900; line-height: 1.08;
+      text-transform: uppercase; margin: 0 0 18px; min-height: 2.2em;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.9);
+    }
+    .cb-app .cb-hero-title .cb-accent { color: var(--cb-orange); text-shadow: 0 0 26px var(--cb-glow); }
+    .cb-app .cb-cursor { display: inline-block; width: 4px; height: 0.9em; background: var(--cb-orange); margin-left: 6px; vertical-align: middle; animation: cbBlink 0.7s infinite; }
+    @keyframes cbBlink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    .cb-app .cb-hero-sub { font-size: clamp(15px, 1.8vw, 18px); color: #e2e8f0; max-width: 560px; margin: 0 0 28px; text-shadow: 0 2px 12px rgba(0,0,0,0.85); }
+    .cb-app .cb-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .cb-app .cb-btn-p { background: linear-gradient(135deg, #ff6b00 0%, #ff3d00 100%); color: #fff; border: none; padding: 15px 30px; border-radius: 8px; font-weight: 800; font-size: 14px; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 24px var(--cb-glow); }
+    .cb-app .cb-btn-s { background: rgba(9,10,15,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 15px 26px; border-radius: 8px; font-weight: 700; font-size: 14px; text-transform: uppercase; backdrop-filter: blur(6px); }
+    @media (max-width: 768px) { .cb-app .cb-menu { display: none; } .cb-app .cb-btn-p, .cb-app .cb-btn-s { width: 100%; text-align: center; } }
+  </style>
+
+  <header class="cb-nav">
+    <a href="#cbHero" class="cb-logo">CYBER<span>BUNKER</span></a>
+    <nav class="cb-menu">
+      <a href="#cbZones">Игровые зоны</a>
+      <a href="#cbRates">Пакеты и калькулятор</a>
+      <a href="#cbPass">Турниры</a>
+      <a href="#cbBooking">Бронь</a>
+    </nav>
+    <a href="#cbBooking" class="cb-nav-btn">Забронировать</a>
+  </header>
+
+  <section class="cb-hero">
+    <video src="Video Project 8.mp4" autoplay loop muted playsinline class="cb-hero-video"></video>
+    <div class="cb-hero-vignette"></div>
+    <canvas class="cb-sparks" id="cbSparksCanvas"></canvas>
+    <div class="cb-hero-content">
+      <div class="cb-badge"><span class="cb-dot"></span> ОТКРЫТО 24/7 • Г. МОСКВА, УЛ. КИБЕРСПОРТИВНАЯ, 15</div>
+      <h1 class="cb-hero-title" id="cbTypedTitle"><span class="cb-cursor"></span></h1>
+      <p class="cb-hero-sub">Топовые сборки на RTX 4080 Super, мониторы 360 Гц, нулевой пинг и закрытые буткамп-комнаты для настоящих каток.</p>
+      <div class="cb-actions">
+        <a href="#cbBooking" class="cb-btn-p">Забронировать ПК</a>
+        <a href="#cbZones" class="cb-btn-s">Выбрать зал</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const titleEl = document.getElementById('cbTypedTitle');
+      const t1 = 'КОМПЬЮТЕРНЫЙ КЛУБ ', t2 = 'CYBERBUNKER', full = t1 + t2;
+      let i = 0;
+      function typeText() {
+        if (i <= full.length) {
+          titleEl.innerHTML = `${full.slice(0, Math.min(i, t1.length))}<span class="cb-accent">${i > t1.length ? full.slice(t1.length, i) : ''}</span><span class="cb-cursor"></span>`;
+          i++; setTimeout(typeText, 65);
+        }
+      }
+      setTimeout(typeText, 300);
+
+      const c = document.getElementById('cbSparksCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        let w = c.width = c.offsetWidth, h = c.height = c.offsetHeight;
+        const pts = Array.from({length: 35}, () => ({x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.3)*1.3, vy: -Math.random()*1.5-0.4, s: Math.random()*2.3+0.8}));
+        (function loop() {
+          ctx.clearRect(0,0,w,h);
+          pts.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < 0 || p.x > w) { p.x = Math.random()*w*0.7; p.y = h+5; }
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(255,145,40,0.75)'; ctx.fill();
+          });
+          requestAnimationFrame(loop);
+        })();
+      }
+    })();
+  </script>
+</div>
+<div class="cb-app" id="cbZones">
+  <style>
+    .cb-app .cb-sec { padding: 76px 5%; max-width: 1260px; margin: 0 auto; }
+    .cb-app .cb-sec-title { font-size: clamp(26px, 3.5vw, 40px); font-weight: 900; text-transform: uppercase; margin: 0 0 8px; }
+    .cb-app .cb-sec-title span { color: var(--cb-orange); }
+    .cb-app .cb-sec-sub { color: var(--cb-muted); margin: 0 0 32px; font-size: 15px; }
+    .cb-app .cb-zones-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; }
+    .cb-app .cb-mk-card { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,210,255,0.35); box-shadow: 0 0 30px rgba(0,210,255,0.16); min-height: 420px; }
+    .cb-app .cb-mk-card video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.18); transform-origin: center top; }
+    .cb-app .cb-mk-ov { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(9,10,15,0.95) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; pointer-events: none; }
+    .cb-app .cb-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .cb-app .cb-tab-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 11px 16px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.2s; }
+    .cb-app .cb-tab-btn.active { background: var(--cb-orange); border-color: var(--cb-orange); box-shadow: 0 0 16px var(--cb-glow); }
+    .cb-app .cb-zone-box { background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: 16px; padding: 26px; backdrop-filter: blur(10px); }
+    .cb-app .cb-zone-price { font-size: 30px; font-weight: 900; color: var(--cb-orange); margin: 6px 0 16px; }
+    .cb-app .cb-specs { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+    .cb-app .cb-specs li { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px; }
+    .cb-app .cb-specs span { color: var(--cb-muted); }
+    @media (max-width: 768px) { .cb-app .cb-zones-grid { grid-template-columns: 1fr; } .cb-app .cb-mk-card { min-height: 340px; } }
+  </style>
+
+  <section class="cb-sec">
+    <h2 class="cb-sec-title">ИГРОВЫЕ <span>ЗОНЫ И ЖЕЛЕЗО</span></h2>
+    <p class="cb-sec-sub">Выбери свой формат — от комфортного общего зала до закрытого турнирного буткампа.</p>
+    <div class="cb-zones-grid">
+      <div class="cb-mk-card">
+        <video src="Video Project 4.mp4" autoplay loop muted playsinline></video>
+        <div class="cb-mk-ov">
+          <div style="color:var(--cb-cyan);font-weight:800;font-size:12px;letter-spacing:1.4px;">ТУРНИРНАЯ АРЕНА 1×1 И 5×5</div>
+          <div style="font-size:20px;font-weight:900;margin-top:4px;">Никаких лагов — только чистый скилл</div>
+        </div>
+      </div>
+      <div>
+        <div class="cb-tabs" id="cbZoneTabs">
+          <button type="button" class="cb-tab-btn active" data-zone="standard">STANDARD (150 ₽/ч)</button>
+          <button type="button" class="cb-tab-btn" data-zone="vip">VIP BOOTCAMP (220 ₽/ч)</button>
+          <button type="button" class="cb-tab-btn" data-zone="ps5">PS5 LOUNGE (300 ₽/ч)</button>
+        </div>
+        <div class="cb-zone-box">
+          <div style="font-size:21px;font-weight:900;" id="cbZName">ЗАЛ STANDARD (30 МЕСТ)</div>
+          <div class="cb-zone-price" id="cbZPrice">150 ₽ / час</div>
+          <ul class="cb-specs" id="cbZSpecs">
+            <li><span>Видеокарта</span><strong>NVIDIA GeForce RTX 4060 8GB</strong></li>
+            <li><span>Процессор</span><strong>Intel Core i5-13400F</strong></li>
+            <li><span>Монитор</span><strong>27" IPS 240 Гц (1 мс)</strong></li>
+            <li><span>Периферия</span><strong>Logitech G102 / HyperX Cloud II</strong></li>
+          </ul>
+          <a href="#cbBooking" class="cb-btn-p" style="display:inline-block;">Занять место в зоне</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const ZONES = {
+        standard: { n: 'ЗАЛ STANDARD (30 МЕСТ)', p: '150 ₽ / час', s: [['Видеокарта','NVIDIA GeForce RTX 4060 8GB'],['Процессор','Intel Core i5-13400F'],['Монитор','27" IPS 240 Гц (1 мс)'],['Периферия','Logitech G102 / HyperX Cloud II']] },
+        vip: { n: 'VIP BOOTCAMP (5 МЕСТ, ЗАКРЫТАЯ КОМНАТА)', p: '220 ₽ / час', s: [['Видеокарта','NVIDIA GeForce RTX 4080 Super 16GB'],['Процессор','Intel Core i7-14700K'],['Монитор','25" Fast IPS 360 Гц'],['Периферия','Logitech G Pro X / Механика']] },
+        ps5: { n: 'PS5 LOUNGE (ДИВАН + 4K OLED 75")', p: '300 ₽ / час', s: [['Консоль','PlayStation 5 + 4 геймпада DualSense'],['Экран','4K OLED TV 75" 120 Гц'],['Топ игр','FC 25, Mortal Kombat 1, UFC 5, GTA V'],['Бонус','Снеки и напитки к дивану']] }
+      };
+      document.querySelectorAll('#cbZoneTabs .cb-tab-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#cbZoneTabs .cb-tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const d = ZONES[b.dataset.zone];
+        document.getElementById('cbZName').textContent = d.n;
+        document.getElementById('cbZPrice').textContent = d.p;
+        document.getElementById('cbZSpecs').innerHTML = d.s.map(x => `<li><span>${x[0]}</span><strong>${x[1]}</strong></li>`).join('');
+      }));
+    })();
+  </script>
+</div>
+<div class="cb-app" id="cbRates">
+  <style>
+    .cb-app .cb-pack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+    .cb-app .cb-pack-card {
+      position: relative; height: 250px; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14); cursor: pointer; transition: 0.25s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 18px;
+    }
+    .cb-app .cb-pack-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: 0.35s; }
+    .cb-app .cb-pack-card::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(9,10,15,0.15) 20%, rgba(9,10,15,0.95) 100%);
+    }
+    .cb-app .cb-pack-card:hover, .cb-app .cb-pack-card.active {
+      border-color: var(--cb-orange); transform: translateY(-4px); box-shadow: 0 10px 28px var(--cb-glow);
+    }
+    .cb-app .cb-pack-card:hover img { transform: scale(1.08); }
+    .cb-app .cb-pack-info { position: relative; z-index: 3; }
+    .cb-app .cb-pack-tag { display: inline-block; background: var(--cb-orange); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 6px; }
+    .cb-app .cb-calc-box {
+      background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: 16px;
+      padding: 26px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 20px; align-items: center;
+    }
+    .cb-app .cb-calc-field label { display: block; font-size: 12px; color: var(--cb-muted); margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
+    .cb-app .cb-calc-field select, .cb-app .cb-calc-field input {
+      width: 100%; background: #0d1018; border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      padding: 11px 12px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    }
+    .cb-app .cb-calc-total { text-align: right; }
+    @media (max-width: 900px) { .cb-app .cb-pack-grid { grid-template-columns: repeat(2, 1fr); } .cb-app .cb-calc-box { grid-template-columns: 1fr; text-align: left; } .cb-app .cb-calc-total { text-align: left; } }
+    @media (max-width: 520px) { .cb-app .cb-pack-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <section class="cb-sec">
+    <h2 class="cb-sec-title">ПАКЕТЫ <span>И КАЛЬКУЛЯТОР</span></h2>
+    <p class="cb-sec-sub">Кликни по карточке пакета — тариф сразу подставится в расчёт для твоей компании.</p>
+
+    <div class="cb-pack-grid" id="cbPackGrid">
+      <div class="cb-pack-card active" data-pack="1" data-mult="1">
+        <img src="Axe с топором.jpg" alt="1 час старт">
+        <div class="cb-pack-info">
+          <div class="cb-pack-tag">БАЗОВЫЙ</div>
+          <div style="font-size:18px;font-weight:900;">1 ЧАС СТАРТ</div>
+          <div style="color:var(--cb-orange);font-weight:800;">от 150 ₽</div>
+        </div>
+      </div>
+      <div class="cb-pack-card" data-pack="3" data-mult="2.6">
+        <img src="Dragon Knight с драконами.jpg" alt="Пакет 3 часа">
+        <div class="cb-pack-info">
+          <div class="cb-pack-tag">ВЫГОДА 15%</div>
+          <div style="font-size:18px;font-weight:900;">ПАКЕТ 3 ЧАСА</div>
+          <div style="color:var(--cb-orange);font-weight:800;">от 390 ₽</div>
+        </div>
+      </div>
+      <div class="cb-pack-card" data-pack="5" data-mult="4.0">
+        <img src="Shadow Fiend в огне.jpg" alt="Пакет 5 часов">
+        <div class="cb-pack-info">
+          <div class="cb-pack-tag">ХИТ ПРОДАЖ</div>
+          <div style="font-size:18px;font-weight:900;">ПАКЕТ 5 ЧАСОВ</div>
+          <div style="color:var(--cb-orange);font-weight:800;">от 600 ₽</div>
+        </div>
+      </div>
+      <div class="cb-pack-card" data-pack="night" data-mult="3.95">
+        <img src="Drow Ranger и Slark.jpg" alt="Ночной марафон">
+        <div class="cb-pack-info">
+          <div class="cb-pack-tag">22:00 – 08:00</div>
+          <div style="font-size:18px;font-weight:900;">НОЧНОЙ МАРАФОН</div>
+          <div style="color:var(--cb-orange);font-weight:800;">от 590 ₽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cb-calc-box">
+      <div class="cb-calc-field">
+        <label>Игровая зона</label>
+        <select id="cbCalcZone">
+          <option value="150">STANDARD (150 ₽/ч)</option>
+          <option value="220">VIP BOOTCAMP (220 ₽/ч)</option>
+          <option value="300">PS5 LOUNGE (300 ₽/ч)</option>
+        </select>
+      </div>
+      <div class="cb-calc-field">
+        <label>Выбранный пакет</label>
+        <select id="cbCalcPack">
+          <option value="1">1 час старт</option>
+          <option value="2.6">Пакет 3 часа (-15%)</option>
+          <option value="4.0">Пакет 5 часов (-20%)</option>
+          <option value="3.95">Ночной марафон 10 ч</option>
+        </select>
+      </div>
+      <div class="cb-calc-field">
+        <label>Количество мест (1–5 ПК)</label>
+        <input type="number" id="cbCalcSeats" min="1" max="5" value="1">
+      </div>
+      <div class="cb-calc-total">
+        <div style="font-size:12px;color:var(--cb-muted);font-weight:700;">ИТОГО К ОПЛАТЕ</div>
+        <div style="font-size:32px;font-weight:900;color:var(--cb-orange);" id="cbCalcSum">150 ₽</div>
+        <a href="#cbBooking" class="cb-btn-p" style="display:inline-block;margin-top:8px;padding:12px 22px;">Забронировать</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const zSel = document.getElementById('cbCalcZone'), pSel = document.getElementById('cbCalcPack'), sInp = document.getElementById('cbCalcSeats'), sumEl = document.getElementById('cbCalcSum');
+      function updCalc() {
+        const seats = Math.min(5, Math.max(1, parseInt(sInp.value) || 1));
+        const total = Math.round((parseFloat(zSel.value) * parseFloat(pSel.value) * seats) / 10) * 10;
+        sumEl.textContent = total + ' ₽';
+      }
+      document.querySelectorAll('#cbPackGrid .cb-pack-card').forEach(c => c.addEventListener('click', () => {
+        document.querySelectorAll('#cbPackGrid .cb-pack-card').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        pSel.value = c.dataset.mult;
+        updCalc();
+      }));
+      [zSel, pSel, sInp].forEach(el => el.addEventListener('input', updCalc));
+    })();
+  </script>
+</div>
+<div class="cb-app" id="cbPass">
+  <style>
+    .cb-app .cb-bp-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: center; margin-bottom: 70px; }
+    .cb-app .cb-bp-img-wrap { border-radius: 16px; overflow: hidden; border: 1px solid var(--cb-border); box-shadow: 0 0 35px rgba(255,61,0,0.2); }
+    .cb-app .cb-bp-img-wrap img { width: 100%; display: block; object-fit: cover; }
+    .cb-app .cb-perk-list { display: grid; gap: 16px; }
+    .cb-app .cb-perk-card { background: var(--cb-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 22px; }
+    .cb-app .cb-perk-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--cb-orange); }
+    .cb-app .cb-perk-card p { margin: 0; font-size: 14px; color: #d1d7e2; }
+    .cb-app .cb-book-box { background: linear-gradient(145deg, rgba(20,24,36,0.95), rgba(11,13,20,0.98)); border: 1px solid var(--cb-border); border-radius: 18px; padding: 34px; }
+    .cb-app .cb-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .cb-app .cb-form-grid input, .cb-app .cb-form-grid select {
+      width: 100%; background: #090a0f; border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      padding: 13px 14px; border-radius: 8px; font-size: 14px;
+    }
+    .cb-app .cb-footer { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 64px; padding: 30px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--cb-muted); font-size: 14px; }
+    .cb-app .cb-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+    .cb-app .cb-modal.open { display: flex; }
+    .cb-app .cb-modal-card { background: #121520; border: 1px solid var(--cb-orange); border-radius: 16px; padding: 30px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 0 40px var(--cb-glow); }
+    @media (max-width: 768px) { .cb-app .cb-bp-grid, .cb-app .cb-form-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <section class="cb-sec">
+    <div class="cb-bp-grid">
+      <div class="cb-bp-img-wrap">
+        <img src="Battle Pass.jpg" alt="CYBERBUNKER Battle Pass">
+      </div>
+      <div>
+        <h2 class="cb-sec-title">ТУРНИРЫ <span>И BATTLE PASS</span></h2>
+        <p class="cb-sec-sub">Прокачивай клубный ранг за каждый час игры и забирай призовые в еженедельных ланах.</p>
+        <div class="cb-perk-list">
+          <div class="cb-perk-card">
+            <h3>Турниры 5×5 каждую субботу</h3>
+            <p>Регулярные ланы по CS2 и Dota 2 с призовым фондом от 30 000 ₽ и бесплатным входом для команд резидентов.</p>
+          </div>
+          <div class="cb-perk-card">
+            <h3>Бонус +200 ₽ новым игрокам</h3>
+            <p>Начисляем приветственный депозит на игровой аккаунт сразу при первом визите и регистрации в клубе.</p>
+          </div>
+          <div class="cb-perk-card">
+            <h3>Клубный Battle Pass и лаунж-бар</h3>
+            <p>Кешбэк до 15% баллами с каждого пакета часов, энергетики, снеки и горячие закуски с доставкой прямо к столу.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cb-book-box" id="cbBooking">
+      <h2 class="cb-sec-title" style="margin-bottom:6px;">ЗАБРОНИРОВАТЬ <span>МЕСТО В КЛУБЕ</span></h2>
+      <p style="color:var(--cb-muted);margin:0;">Оставь заявку за 15 секунд — администратор закрепит за тобой ПК и пришлёт подтверждение.</p>
+      <form class="cb-form-grid" id="cbBookForm">
+        <input type="text" id="cbInName" placeholder="Твоё имя или никнейм" required>
+        <input type="tel" id="cbInPhone" placeholder="+7 (___) ___-__-__ или @telegram" required>
+        <select id="cbInZone">
+          <option value="STANDARD">Зона STANDARD (150 ₽/ч)</option>
+          <option value="VIP BOOTCAMP">Зона VIP BOOTCAMP (220 ₽/ч)</option>
+          <option value="PS5 LOUNGE">Зона PS5 LOUNGE (300 ₽/ч)</option>
+        </select>
+        <input type="text" id="cbInTime" placeholder="Сегодня в 20:00 (на 3 часа)" required>
+        <input type="number" id="cbInCount" min="1" max="5" value="1" placeholder="Кол-во мест">
+        <button type="submit" class="cb-btn-p">Подтвердить бронь</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="cb-footer">
+    <div><strong style="color:#fff;">CYBERBUNKER</strong> • г. Москва, ул. Киберспортивная, 15 • Круглосуточно 24/7</div>
+    <div>Тел: +7 (495) 000-00-00 • Telegram: @cyberbunker_club</div>
+  </footer>
+
+  <div class="cb-modal" id="cbModal">
+    <div class="cb-modal-card">
+      <div style="font-size:38px;margin-bottom:10px;">⚡</div>
+      <h3 style="margin:0 0 10px;font-size:22px;text-transform:uppercase;">Бронь принята!</h3>
+      <p id="cbModalText" style="color:#d1d7e2;font-size:14px;margin:0 0 22px;"></p>
+      <button type="button" class="cb-btn-p" id="cbModalClose" style="width:100%;">Отлично, жду катку</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const form = document.getElementById('cbBookForm'), modal = document.getElementById('cbModal'), mText = document.getElementById('cbModalText'), mClose = document.getElementById('cbModalClose');
+      if (form && modal) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('cbInName').value.trim();
+          const zone = document.getElementById('cbInZone').value;
+          const time = document.getElementById('cbInTime').value.trim();
+          const cnt = document.getElementById('cbInCount').value;
+          mText.textContent = `${name}, закрепили за тобой ${cnt} мест(а) в зоне ${zone} (${time}). Ждём в CYBERBUNKER: г. Москва, ул. Киберспортивная, 15!`;
+          modal.classList.add('open');
+          form.reset();
+        });
+        mClose.addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+      }
+    })();
+  </script>
+</div>
