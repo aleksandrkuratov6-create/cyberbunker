@@ -414,3 +414,50 @@
     })();
   </script>
 </div>
+<!-- НАЧАЛО АВТОНОМНОГО ЧАТА CYBERBUNKER -->
+<style>
+  #cb-ai-btn { position: fixed; bottom: 24px; right: 24px; width: 62px; height: 62px; border-radius: 50%; background: #ff6b00; color: #fff; border: none; font-size: 28px; cursor: pointer; box-shadow: 0 0 20px rgba(255,107,0,0.6); z-index: 99999; }
+  #cb-ai-box { display: none; position: fixed; bottom: 100px; right: 24px; width: 350px; height: 460px; background: #10131d; border: 1px solid #ff6b00; border-radius: 14px; flex-direction: column; overflow: hidden; z-index: 99999; font-family: 'Segoe UI', sans-serif; box-shadow: 0 10px 35px rgba(0,0,0,0.8); }
+  #cb-ai-head { background: #090a0f; padding: 14px 16px; color: #fff; font-weight: 700; border-bottom: 1px solid rgba(255,107,0,0.3); display: flex; justify-content: space-between; }
+  #cb-ai-msgs { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .cb-m-bot { background: #181d2b; color: #f3f5f9; padding: 10px 12px; border-radius: 10px; align-self: flex-start; max-width: 85%; line-height: 1.4; }
+  .cb-m-usr { background: #ff6b00; color: #fff; padding: 10px 12px; border-radius: 10px; align-self: flex-end; max-width: 85%; line-height: 1.4; }
+  #cb-ai-form { display: flex; border-top: 1px solid rgba(255,255,255,0.1); background: #090a0f; }
+  #cb-ai-inp { flex: 1; background: transparent; border: none; color: #fff; padding: 12px; outline: none; font-size: 14px; }
+  #cb-ai-send { background: #ff6b00; color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
+</style>
+
+<button id="cb-ai-btn" title="Чат с AI-администратором">💬</button>
+<div id="cb-ai-box">
+  <div id="cb-ai-head"><span>⚡ CYBERBUNKER AI</span><span id="cb-ai-close" style="cursor:pointer;">✕</span></div>
+  <div id="cb-ai-msgs"><div class="cb-m-bot">Привет! Я AI-администратор CYBERBUNKER. Подсказать по ценам или забронировать место?</div></div>
+  <form id="cb-ai-form"><input id="cb-ai-inp" placeholder="Напишите сообщение..." autocomplete="off" /><button id="cb-ai-send" type="submit">➤</button></form>
+</div>
+
+<script>
+(function() {
+  const btn = document.getElementById('cb-ai-btn'), box = document.getElementById('cb-ai-box'), close = document.getElementById('cb-ai-close');
+  const form = document.getElementById('cb-ai-form'), inp = document.getElementById('cb-ai-inp'), msgs = document.getElementById('cb-ai-msgs');
+  const sessionId = 'web_' + Math.random().toString(36).slice(2, 11);
+  btn.onclick = () => box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+  close.onclick = () => box.style.display = 'none';
+  function addMsg(text, cls) { const d = document.createElement('div'); d.className = cls; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = inp.value.trim(); if (!text) return;
+    addMsg(text, 'cb-m-usr'); inp.value = '';
+    const wait = addMsg('Печатает...', 'cb-m-bot');
+    try {
+const res = await fetch('https://capability-theories-catalogue-korean.trycloudflare.com/webhook/cyberbunker', {
+method: 'POST', headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ action: 'sendMessage', sessionId: sessionId, chatInput: text })
+});
+      const data = await res.json();
+      wait.textContent = data.output || data.text || JSON.stringify(data);
+    } catch (err) { wait.textContent = 'Ошибка связи с сервером n8n (проверь, что сценарий Active и включен CORS *).'; }
+  };
+})();
+</script>
+<!-- КОНЕЦ АВТОНОМНОГО ЧАТА CYBERBUNKER -->
+</body>
+</html>
