@@ -425,8 +425,12 @@
   #cb-ai-form { display: flex; border-top: 1px solid rgba(255,255,255,0.1); background: #090a0f; }
   #cb-ai-inp { flex: 1; background: transparent; border: none; color: #fff; padding: 12px; outline: none; font-size: 14px; }
   #cb-ai-send { background: #ff6b00; color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
-</style>
+  @media (max-width: 480px) {
+    #cb-ai-box { width: auto; left: 12px; right: 12px; bottom: 84px; height: 65vh; }
+    #cb-ai-btn { bottom: 16px; right: 16px; width: 56px; height: 56px; font-size: 24px; }
+  }
 
+</style>
 <button id="cb-ai-btn" title="Чат с AI-администратором">💬</button>
 <div id="cb-ai-box">
   <div id="cb-ai-head"><span>⚡ CYBERBUNKER AI</span><span id="cb-ai-close" style="cursor:pointer;">✕</span></div>
